@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+📝 Recent Blog Posts
+</h2>
+
+<hr>
+
+{% if posts %}
+
+{% for post in posts %}
+
+<div class="card shadow mb-4">
+<div class="card-body">
+
+<h3>{{ post.title }}</h3>
+
+<p>{{ post.content }}</p>
+
+<p>
+<b>Author:</b> {{ post.author.username }}
+<br>
+<b>Posted:</b> {{ post.created_at.strftime("%d %B %Y, %I:%M %p") }}
+</p>
+
+<a class="btn btn-primary"
+href="{{ url_for('posts.view_post', post_id=post.id) }}">
+Read More
+</a>
+
+{% if current_user.is_authenticated and current_user.id == post.author.id %}
+
+<a class="btn btn-warning"
+href="{{ url_for('posts.edit_post', post_id=post.id) }}">
+Edit
+</a>
+
+<a class="btn btn-danger"
+href="{{ url_for('posts.delete_post', post_id=post.id) }}">
+Delete
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+{% else %}
+
+<div class="alert alert-info">
+No blog posts yet.
+Create your first post!
+</div>
+
+{% endif %}
+
+{% endblock %}

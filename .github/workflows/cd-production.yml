@@ -1,0 +1,22 @@
+name: Production Deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - uses: actions/checkout@v4
+
+    - name: Production Deployment
+
+      run: |
+
+        echo "Deploying application to production..."
+
+        echo "Production deployment successful."
